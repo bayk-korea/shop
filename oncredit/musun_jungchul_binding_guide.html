@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="same-origin">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="무선제본과 중철제본용 인쇄 PDF 만드는 방법 안내">
+  <title>무선제본·중철제본 만드는 방법</title>
+  <link rel="icon" href="data:,">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0; background: #eef0f3; color: #111;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .skip { position: fixed; left: 8px; top: -100px; z-index: 30; padding: 10px 14px; background: #111; color: #fff; }
+    .skip:focus { top: 8px; }
+    main { display: block; }
+    main:focus, figure:focus { outline: none; }
+    #viewer { overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; }
+    #guide { width: 100%; max-width: 1000px; margin: 0 auto; background: #fff; }
+    figure { position: relative; margin: 0; scroll-margin-top: 0; }
+    img {
+      display: block; width: 100%; height: auto;
+      pointer-events: none; -webkit-user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    }
+
+    /* 리모컨 (PC): 흰 책 오른쪽 가장자리에 붙은 책갈피 */
+    #rc { position: fixed; z-index: 20; top: min(96px, max(8px, calc(100vh - 240px))); left: 0; display: none; flex-direction: column; gap: 4px; }
+    body.pc #rc { display: flex; }
+    #rc a {
+      position: relative; display: block; width: 64px; padding: 14px 0; text-align: center;
+      font-size: 13px; line-height: 1; font-weight: 500; letter-spacing: -.02em; white-space: nowrap;
+      color: #6b6f76; background: #fff; border: 1px solid rgba(0,0,0,.1); border-left: 0; border-radius: 0 10px 10px 0;
+      text-decoration: none; transition: color .15s, background .15s;
+    }
+    #rc a:hover { color: #111; }
+    #rc a.on, #rc a.on:hover { background: #111; border-color: #111; color: #fff; }
+    #rc a:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
+
+    /* 리모컨 (스마트폰): 얇은 손잡이를 누르면 펼쳐짐 */
+    #hd {
+      position: fixed; z-index: 20; right: 0; top: 50%; width: 30px; height: 96px; margin: -48px 0 0; padding: 0;
+      display: none; border: 0; background: none; cursor: pointer;
+    }
+    #hd::after { content: ""; position: absolute; right: 0; top: 50%; width: 6px; height: 56px; margin-top: -28px; background: #111; border-radius: 3px 0 0 3px; opacity: .85; }
+    body.ph #hd { display: block; }
+    #sh {
+      position: fixed; z-index: 21; right: 0; top: 50%; display: none; width: max-content; padding: 6px 0;
+      background: #fff; border: 1px solid rgba(0,0,0,.12); border-right: 0; border-radius: 16px 0 0 16px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.14);
+      transform: translate(100%, -50%); visibility: hidden; transition: transform .22s, visibility 0s .22s;
+    }
+    body.ph #sh { display: block; }
+    body.ph #sh.open { transform: translate(0, -50%); visibility: visible; transition: transform .22s; }
+    #sh a { display: block; padding: 16px 22px 16px 18px; font-size: 15px; line-height: 1; font-weight: 500; color: #555; text-decoration: none; }
+    #sh a.on { color: #111; background: #f0f1f3; }
+    #sh a:focus-visible { outline: 2px solid #0a84ff; outline-offset: -2px; }
+
+
+    .noprint { display: none; }
+    @media (prefers-reduced-motion: reduce) { #sh, body.ph #sh.open, #rc a { transition: none !important; } }
+    @media print {
+      main, #rc, #hd, #sh, .skip { display: none !important; }
+      .noprint { display: block; padding: 40px; text-align: center; }
+    }
+  </style>
+  <noscript><style>#rc { display: flex; left: auto; right: 0; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#content">본문 바로가기</a>
+  <h1 class="sr-only">무선제본·중철제본 만드는 방법</h1>
+
+  <nav id="rc" aria-label="안내서 바로가기">
+    <a href="#p01">시작하기</a>
+    <a href="#p03">무선표지</a>
+    <a href="#p08">무선내지</a>
+    <a href="#p13">중철제본</a>
+    <a href="#p18">인쇄용어</a>
+  </nav>
+  <button type="button" id="hd" aria-label="바로가기 열기" aria-expanded="false" aria-controls="sh"></button>
+  <nav id="sh" aria-label="안내서 바로가기">
+    <a href="#p01">시작하기</a>
+    <a href="#p03">무선표지</a>
+    <a href="#p08">무선내지</a>
+    <a href="#p13">중철제본</a>
+    <a href="#p18">인쇄용어</a>
+  </nav>
+
+  <main id="content" tabindex="-1">
+    <div id="viewer">
+      <div id="guide">
+    <figure id="p01" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_01.png" width="1000" height="2485" alt="처음 안내: 인쇄용 PDF를 처음 만드시나요" aria-describedby="d01" fetchpriority="high" decoding="async" draggable="false">
+      <figcaption id="d01" class="sr-only">잠깐, 인쇄용 PDF 처음 만드시나요? 그럼 표지는 빼고 내지는 몇 페이지인가요? 내지가 46페이지 이상이면 무선제본이니 1번, 2번을 보세요.</figcaption>
+    </figure>
+    <figure id="p02" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_02.png" width="1000" height="2385" alt="제본 방식 고르기와 용어" aria-describedby="d02" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d02" class="sr-only">내지가 44페이지 이하면 중철제본이니 3번을 보세요. 내지 46페이지 이상은 무선제본으로 PDF 2개를 보냅니다. 1번 표지는 펼친 한 장이며 책등 크기를 확인합니다. 2번 내지는 안쪽 여백을 두고 짝수 쪽으로 끝냅니다. 내지 44페이지 이하는 중철제본으로, 3번처럼 표지부터 내지까지 짝수 쪽의 한 파일로 보냅니다. 표지는 책 앞뒤를 감싸는 두꺼운 종이, 내지는 표지를 뺀 안의 모든 페이지입니다. 무선제본은 책 옆면 전체를 접착제로 붙인 두꺼운 책, 중철제본은 가운데를 스테이플러로 2군데 찍은 얇은 책입니다.</figcaption>
+    </figure>
+    <figure id="p03" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_03_musun.png" width="1000" height="2464" alt="1번 무선제본 표지는 이렇게 만들어요" aria-describedby="d03" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d03" class="sr-only">내지 46페이지 이상이면 무선제본입니다. 표지와 내지를 따로 하여 PDF 2개를 만듭니다.</figcaption>
+    </figure>
+    <figure id="p04" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_04_musun.png" width="1000" height="2388" alt="무선제본 표지: 펼쳐서 만들기" aria-describedby="d04" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d04" class="sr-only">표지는 뒷표지, 책등, 앞표지를 펼친 한 장으로 만듭니다. 책등은 책의 두꺼운 옆면입니다. 앞표지만 만들거나 파일을 3개로 나누면 안 됩니다. 표지 PDF 1페이지는 바깥면(뒷표지, 책등, 앞표지)이고, 안쪽도 디자인하면 2페이지에 앞표지 안쪽, 책등, 뒷표지 안쪽을 넣습니다. 표지와 내지는 PDF 파일을 따로 만듭니다.</figcaption>
+    </figure>
+    <figure id="p05" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_05_musun.png" width="1000" height="2980" alt="무선제본 표지: PDF 크기와 책등" aria-describedby="d05" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d05" class="sr-only">숫자는 예시입니다. 원하는 크기가 A4(210×297mm)이면 상하좌우에 도련 3mm씩 더해 펼친 크기 가로 429.72mm, 세로 303mm로 보냅니다. 가로는 3+210+책등+210+3이며 책등 3.72mm는 설명용입니다. 인쇄 후 가장자리를 3mm씩 자르면 423.72×297mm가 됩니다. 책등은 쪽수가 많을수록 두꺼워지므로 내지 쪽수와 종이 종류를 알려 주고 판매자에게 꼭 확인하세요.</figcaption>
+    </figure>
+    <figure id="p06" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_06_musun.png" width="1000" height="2338" alt="무선제본 표지: 글자 위치와 도련" aria-describedby="d06" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d06" class="sr-only">글자는 10mm 이상 안쪽에 두고 배경은 끝까지 채웁니다. 그렇지 않으면 글자가 잘리고 흰 줄이 생깁니다. 도련은 인쇄되지만 잘려 나가는 부분이며, 자를 때 1~2mm 정도 밀릴 수 있습니다. 도련을 흰색으로 두면 흰 선이 보이고, 같은 색으로 채우면 깔끔하게 잘립니다.</figcaption>
+    </figure>
+    <figure id="p07" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_07_musun.png" width="1000" height="2717" alt="무선제본 표지: 도련 채우는 법과 확인 사항" aria-describedby="d07" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d07" class="sr-only">배경이 한 가지 색이면 도련도 같은 색으로 칠합니다. 사진이나 그림은 끝 1~2픽셀 줄을 골라 바깥으로 늘립니다. 그림 전체를 키우면 글자와 그림이 커지고 가장자리가 잘리므로 안 됩니다. 보내기 전 확인: 책등 크기를 판매자에게 질문, 도련 포함 크기(예시 429.72×303mm), 글자 안전 거리 10mm 이상, 표지.pdf는 내지와 따로. 어려우면 그대로 보내 주시면 확인해 드립니다.</figcaption>
+    </figure>
+    <figure id="p08" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_08_musun_.png" width="1000" height="2469" alt="2번 무선제본 내지는 이렇게 만들어요" aria-describedby="d08" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d08" class="sr-only">내지 46페이지 이상이면 무선제본입니다. 표지와 내지를 따로 하여 PDF 2개를 만듭니다.</figcaption>
+    </figure>
+    <figure id="p09" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_09_musun_.png" width="1000" height="2740" alt="무선제본 내지: PDF 크기" aria-describedby="d09" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d09" class="sr-only">예시로 A4(210×297mm) 내지는 상하좌우 도련 3mm씩 더해 가로 216mm, 세로 303mm로 보냅니다. 인쇄 후 3mm씩 자르면 210×297mm가 됩니다. 바깥 3mm는 도련, 안전 거리는 15mm 이상이며 글자는 그 안쪽에만 둡니다. 자를 때 1~2mm 밀릴 수 있습니다. 배경에 색이나 그림이 있으면 도련까지 채웁니다. 흰 배경이면 상관없습니다.</figcaption>
+    </figure>
+    <figure id="p10" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_10_musun_.png" width="1000" height="2935" alt="무선제본 내지: 안쪽 여백" aria-describedby="d10" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d10" class="sr-only">책을 펼치면 책등 쪽 안쪽이 휘어져 읽기 불편하므로 안쪽 여백을 더 넓게 줍니다. 안쪽은 20mm 이상, 바깥은 15mm 이상입니다. 짝수쪽은 오른쪽 여백을, 홀수쪽은 왼쪽 여백을 넓게 합니다.</figcaption>
+    </figure>
+    <figure id="p11" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_11_musun_.png" width="1000" height="2306" alt="무선제본 내지: 쪽 순서와 짝수 맞추기" aria-describedby="d11" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d11" class="sr-only">1쪽은 항상 오른쪽 면입니다. 맨 앞 표지 안쪽은 PDF에 넣지 않고 1쪽부터 순서대로 넣습니다. 홀수는 오른쪽 면, 짝수는 왼쪽 면입니다. 내지는 꼭 짝수로 끝나야 합니다. 55쪽처럼 홀수로 끝나면 빈 페이지 1쪽을 더해 56쪽으로 만듭니다.</figcaption>
+    </figure>
+    <figure id="p12" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_12_musun_.png" width="1000" height="1540" alt="무선제본 내지: 보내기 전 4가지 확인" aria-describedby="d12" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d12" class="sr-only">46페이지 이상이며 마지막은 짝수, 도련 포함 216×303mm(예시 크기), 좌우 여백은 홀수쪽과 짝수쪽을 다르게, 내지.pdf는 표지와 따로. PDF는 실제 쪽 수에 맞춰 짝수로 만듭니다(8, 10, 12쪽 등). 어려우면 그대로 보내 주시면 확인해 드립니다.</figcaption>
+    </figure>
+    <figure id="p13" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_13_jungchul.png" width="1000" height="2464" alt="3번 중철제본 표지와 내지는 이렇게 만들어요" aria-describedby="d13" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d13" class="sr-only">내지 44페이지 이하면 중철제본입니다. 표지와 내지를 합쳐 PDF 1개를 만듭니다.</figcaption>
+    </figure>
+    <figure id="p14" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_14_jungchul.png" width="1000" height="2663" alt="중철제본: PDF 크기와 한 파일 만들기" aria-describedby="d14" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d14" class="sr-only">예시로 A4(210×297mm) 책은 표지와 내지 모두 상하좌우 도련 3mm씩 더해 가로 216mm, 세로 303mm로 보냅니다. 인쇄 후 3mm씩 자르면 210×297mm가 됩니다. 표지 4쪽과 내지 36쪽을 표지+내지.pdf 한 파일로 만듭니다. 무선제본은 표지.pdf와 내지.pdf 2개입니다.</figcaption>
+    </figure>
+    <figure id="p15" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_15_jungchul.png" width="1000" height="2565" alt="중철제본: 쪽 순서와 여백" aria-describedby="d15" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d15" class="sr-only">한 파일에 앞표지, 앞표지 뒷면, 1쪽, 2쪽부터 35쪽, 36쪽, 뒷표지 뒷면, 뒷표지 순서로 넣습니다. 36쪽은 설명용 숫자입니다. PDF 크기는 216×303mm, 도련은 3mm이며, 안전 거리는 상하좌우 똑같이 10mm 이상입니다. 배경에 색이나 그림이 있으면 도련까지 채웁니다.</figcaption>
+    </figure>
+    <figure id="p16" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_16_jungchul.png" width="1000" height="2678" alt="중철제본: 도련 채우는 법" aria-describedby="d16" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d16" class="sr-only">도련은 잘려 나가는 부분이며 자를 때 1~2mm 밀릴 수 있어, 흰색으로 두면 흰 선이 보입니다. 단색 배경은 같은 색으로 칠하고, 사진, 그림, 그라데이션은 끝 1~2픽셀 줄을 골라 바깥으로 늘립니다. 그림 전체를 키우면 안 됩니다. 흰 배경이면 상관없습니다.</figcaption>
+    </figure>
+    <figure id="p17" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_17_jungchul.png" width="1000" height="2805" alt="중철제본: 보내기 전 확인과 비용 계산" aria-describedby="d17" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d17" class="sr-only">확인 사항: 44쪽 이하, 표지+내지 한 파일, 안전 거리 상하좌우 10mm 이상, 도련 포함 216×303mm. PDF는 실제 쪽 수에 맞춰 짝수로 만듭니다. 종이 1장을 접으면 4쪽이라 비용은 4쪽 단위로 계산됩니다. 내지 32쪽은 32쪽, 34쪽은 36쪽, 30쪽은 32쪽 가격입니다.</figcaption>
+    </figure>
+    <figure id="p18" tabindex="-1">
+      <img src="musun_jungchul_binding_guide/musun_jungchul_binding_guide_18.png" width="1000" height="1918" alt="용어 풀이" aria-describedby="d18" loading="lazy" decoding="async" draggable="false">
+      <figcaption id="d18" class="sr-only">PDF: 어느 기기에서도 모양이 같은, 어도비가 개발한 파일 형식. 폰트 포함: 저장할 때 글꼴 파일을 함께 넣는 것. 윤곽선 만들기: 글자를 그림처럼 바꿔 모양이 변하지 않게 하는 것. 재단사이즈: 완성된 책 크기. 작업사이즈: 재단사이즈에 바깥 3mm씩 더한 크기. 도련: 잘려 나가는 바깥 3mm. 안전 거리: 글자가 잘리지 않게 가장자리에서 띄우는 거리. 세네카: 책등 두께. RGB: 화면 색. CMYK: 인쇄 잉크 색. 색상 모드 변환: RGB를 CMYK로 바꾸면 선명한 색은 조금 탁해지고 형광색은 낼 수 없음. 인쇄 방식: 부수가 적으면 디지털, 많으면 옵셋이며 색이 조금 다를 수 있음. 표지 용지: 스노우 200g 고정. 표지 단면 컬러: 바깥 면만 인쇄. 표지 양면 컬러: 바깥과 안쪽 모두 인쇄(가격 차이 거의 없음). 코팅 종류: 유광은 반짝이고 무광은 차분하며, 코팅하지 않을 수도 있음. 코팅 처리: 표지 바깥 한 면만 가능. 내지 용지: 미색모조 100g 고정. 내지 인쇄: 양면 컬러 또는 양면 흑백.</figcaption>
+    </figure>
+        <p style="margin:0;padding:8px 16px 20px;text-align:center;font-size:11px;line-height:1.5;color:#6e6e73;background:#fff">© 2026 베이케이. 무단 복제·배포를 금합니다.</p>
+      </div>
+    </div>
+  </main>
+
+  <p class="noprint">이 안내서는 인쇄할 수 없습니다.</p>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* 우클릭, 복사, 끌기, 선택 차단 */
+    ['contextmenu', 'copy', 'cut', 'dragstart', 'drop', 'selectstart'].forEach(function (type) {
+      document.addEventListener(type, function (e) { e.preventDefault(); }, true);
+    });
+
+    /* 새로고침하면 항상 맨 위에서 시작 */
+    if ('scrollRestoration' in window.history) { window.history.scrollRestoration = 'manual'; }
+
+    var viewer = document.getElementById('viewer');
+    var guide = document.getElementById('guide');
+    var rc = document.getElementById('rc');
+    var hd = document.getElementById('hd');
+    var sh = document.getElementById('sh');
+    var MIN = 0.25, MAX = 3, scale = 1, touched = false;
+    var IDS = ['p01', 'p03', 'p08', 'p13', 'p18'];
+
+    /* 첫 접속 배율: 필요하면 아래 숫자만 바꾸세요 */
+    function initialScale() {
+      var w = window.innerWidth, h = window.innerHeight;
+      if (w >= 1024) { return 0.6; }          /* PC */
+      if (h < 500 && w > h) { return 0.6; }   /* 스마트폰 가로 */
+      return 0.8;                             /* 스마트폰 세로, 태블릿 */
+    }
+
+    /* 리모컨 모양: 흰 책 오른쪽에 자리가 있으면 책갈피(PC), 아니면 손잡이(스마트폰) */
+    function layout() {
+      var r = guide.getBoundingClientRect();
+      var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var pc = fine || (window.innerWidth >= 700 && window.innerWidth - r.right >= 90);
+      document.body.classList.toggle('pc', pc);
+      document.body.classList.toggle('ph', !pc);
+      if (pc) { rc.style.left = Math.round(Math.min(r.right, window.innerWidth - 64)) + 'px'; } else { closePanel(); }
+    }
+    function apply(value) {
+      scale = value;
+      guide.style.maxWidth = 'none';
+      guide.style.width = Math.min(viewer.clientWidth, 1000) * scale + 'px';
+      layout();
+    }
+
+    /* 확대, 축소 (화면 버튼 없음): (cx, cy) 지점이 제자리에 머물도록 크기 변경 */
+    function zoom(next, cx, cy) {
+      next = Math.min(MAX, Math.max(MIN, next));
+      if (cx === undefined) { cx = window.innerWidth / 2; cy = window.innerHeight / 2; }
+      var before = guide.getBoundingClientRect();
+      var fx = (cx - before.left) / before.width;
+      var fy = (cy - before.top) / before.height;
+      touched = true;
+      apply(next);
+      var after = guide.getBoundingClientRect();
+      viewer.scrollLeft += after.left + fx * after.width - cx;
+      window.scrollBy(0, after.top + fy * after.height - cy);
+      layout();
+    }
+
+    /* PC: Ctrl(⌘) + 마우스 휠, 터치패드 오므리기 */
+    window.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey && !e.metaKey) { return; }
+      e.preventDefault();
+      var delta = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+      delta = Math.max(-100, Math.min(100, delta));
+      zoom(scale * Math.exp(-delta * 0.002), e.clientX, e.clientY);
+    }, { passive: false });
+
+    /* 키보드: 확대/축소 단축키와 저장, 인쇄, 소스 보기, 개발자 도구 차단 */
+    window.addEventListener('keydown', function (e) {
+      var mod = e.ctrlKey || e.metaKey;
+      if (mod && !e.altKey) {
+        if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') { e.preventDefault(); zoom(scale * 1.25); return; }
+        if (e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract') { e.preventDefault(); zoom(scale / 1.25); return; }
+        if (e.code === 'Digit0' || e.code === 'Numpad0') { e.preventDefault(); zoom(initialScale()); return; }
+      }
+      /* e.code 는 한글 입력 상태에서도 같은 값 */
+      var save = mod && ['KeyS', 'KeyU', 'KeyP', 'KeyC', 'KeyX', 'KeyA'].indexOf(e.code) > -1;
+      var dev = mod && (e.shiftKey || e.altKey) && ['KeyI', 'KeyJ', 'KeyC', 'KeyK', 'KeyU'].indexOf(e.code) > -1;
+      if (save || dev || e.code === 'F12') { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+
+    /* 스마트폰: 두 손가락으로 확대/축소 */
+    var pinch = null;
+    function spread(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+    viewer.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 2) { pinch = { distance: spread(e.touches) || 1, scale: scale }; }
+    }, { passive: true });
+    viewer.addEventListener('touchmove', function (e) {
+      if (!pinch || e.touches.length !== 2) { return; }
+      e.preventDefault();
+      var t = e.touches;
+      zoom(pinch.scale * spread(t) / pinch.distance, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+    }, { passive: false });
+    function endPinch(e) { if (e.touches.length < 2) { pinch = null; } }
+    viewer.addEventListener('touchend', endPinch);
+    viewer.addEventListener('touchcancel', endPinch);
+
+    /* Safari: 기본 확대 대신 위 기능 사용 (Mac 터치패드 포함) */
+    var gestureStart = 1;
+    viewer.addEventListener('gesturestart', function (e) { e.preventDefault(); gestureStart = scale; });
+    viewer.addEventListener('gesturechange', function (e) {
+      e.preventDefault();
+      if (!('ontouchstart' in window)) { zoom(gestureStart * e.scale, e.clientX, e.clientY); }
+    });
+
+    /* 리모컨: 현재 위치 표시 */
+    var links = document.querySelectorAll('#rc a, #sh a');
+    function mark(id) {
+      for (var i = 0; i < links.length; i++) {
+        var on = links[i].getAttribute('href') === '#' + id;
+        links[i].classList.toggle('on', on);
+        if (on) { links[i].setAttribute('aria-current', 'true'); } else { links[i].removeAttribute('aria-current'); }
+      }
+    }
+    function current() {
+      var doc = document.documentElement;
+      if (window.pageYOffset + window.innerHeight >= doc.scrollHeight - 2) { return IDS[IDS.length - 1]; }
+      var line = window.innerHeight * 0.35, found = IDS[0];
+      for (var i = 0; i < IDS.length; i++) {
+        if (document.getElementById(IDS[i]).getBoundingClientRect().top <= line) { found = IDS[i]; }
+      }
+      return found;
+    }
+
+    function openPanel() { sh.classList.add('open'); hd.setAttribute('aria-expanded', 'true'); }
+    function closePanel() { sh.classList.remove('open'); hd.setAttribute('aria-expanded', 'false'); }
+
+    /* 이동 */
+    var moving = false, moveTimer = 0;
+    function endMove() { moving = false; mark(current()); }
+    function go(id) {
+      var target = document.getElementById(id);
+      if (!target) { return; }
+      var y = target.getBoundingClientRect().top + window.pageYOffset;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      moving = true;
+      mark(id);
+      clearTimeout(moveTimer);
+      moveTimer = setTimeout(endMove, 900);
+      window.scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
+    }
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = this.getAttribute('href').slice(1);
+        go(id);
+        closePanel();
+        this.blur();
+      });
+    }
+    hd.addEventListener('click', function () { if (sh.classList.contains('open')) { closePanel(); } else { openPanel(); } });
+    document.addEventListener('click', function (e) {
+      if (sh.classList.contains('open') && !sh.contains(e.target) && e.target !== hd) { closePanel(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { var inside = sh.classList.contains('open') && sh.contains(document.activeElement); closePanel(); if (inside) { hd.focus(); } }
+    });
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (moving) {
+        clearTimeout(moveTimer);
+        moveTimer = setTimeout(endMove, 140);
+        return;
+      }
+      if (sh.classList.contains('open')) { closePanel(); }
+      if (ticking) { return; }
+      ticking = true;
+      window.requestAnimationFrame(function () { ticking = false; mark(current()); });
+    }, { passive: true });
+    viewer.addEventListener('scroll', layout, { passive: true });
+
+    /* 화면 크기, 방향이 바뀌면 다시 맞춤 */
+    window.addEventListener('resize', function () { apply(touched ? scale : initialScale()); mark(current()); });
+    apply(initialScale());
+    if (window.location.hash && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+    mark(current());
+  }());
+  </script>
+</body>
+</html>
