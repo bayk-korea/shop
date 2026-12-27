@@ -309,13 +309,175 @@
       font-size: 15px;
     }
   }
+
+  .copy-guide-btn.copy-btn { display: block; width: 100%; margin-top: 28px; padding: 15px 14px; font-size: 16px; border-radius: 12px; }
+
+  .copy-btn:not(.copy-guide-btn) { flex: 0 0 88px; width: 88px; padding-left: 0; padding-right: 0; text-align: center; }
+  .mail-body .mail-copy { background: transparent; border: 0; border-radius: 0; padding: 8px 0 0; }
+  .mail-body .mail-copy { padding: 8px 20px 0; }
+  .mail-copy .item { display: block; padding-left: 26px; text-indent: -10px; }
+  @media (max-width: 640px) {
+    .mail-body .mail-copy { padding: 8px 6px 0; }
+    .mail-copy .item { padding-left: 22px; }
+  }
+  .mail-copy > strong { display: block; width: fit-content; max-width: 100%; margin: 0 auto; }
+
+  .order-note { margin-top:40px; font-size:15px; line-height:1.55; color:#1d1d1f; word-break:keep-all; -webkit-user-select:none; user-select:none; }
+  .order-note > h2 { text-align:center; font-size:26px; letter-spacing:-0.025em; margin:0 0 8px; }
+  .order-note > p { text-align:center; color:#6e6e73; margin:0 0 24px; }
+  .order-note > p b { color:#1d1d1f; }
+  .order-note .card { background:#fff; border-radius:22px; padding:26px 28px; margin-bottom:16px; }
+  .order-note h3 { font-size:18px; margin:0 0 8px; }
+  .order-note dl, .order-note dd, .order-note ol, .order-note ul { margin:0; padding:0; list-style:none; }
+  .order-note .label { display:block; font-size:13px; color:#6e6e73; }
+  .order-note .spec > div { display:grid; grid-template-columns:52px 1fr; gap:12px; padding:13px 0; border-bottom:1px solid #e8e8ed; }
+  .order-note .spec > div:last-child { border-bottom:0; padding-bottom:0; }
+  .order-note .spec dt { color:#6e6e73; }
+  .order-note .guide { display:flex; align-items:center; justify-content:space-between; gap:16px; color:#1d1d1f; text-decoration:none; }
+  .order-note .guide b { display:block; font-size:17px; }
+  .order-note .guide small { display:block; font-size:14px; color:#0066cc; margin-top:4px; }
+  .order-note .guide i { flex:none; width:36px; height:36px; border-radius:50%; background:#0071e3; position:relative; }
+  .order-note .guide i::after { content:""; position:absolute; top:13px; left:12px; width:8px; height:8px; border:solid #fff; border-width:2px 2px 0 0; transform:rotate(45deg); }
+  .order-note .steps { margin-top:14px; }
+  .order-note .steps li { position:relative; display:flex; justify-content:space-between; gap:12px; padding:0 0 18px 24px; }
+  .order-note .steps li::before { content:""; position:absolute; left:0; top:7px; width:9px; height:9px; border-radius:50%; background:#0071e3; }
+  .order-note .steps li::after { content:""; position:absolute; left:4px; top:20px; bottom:-3px; width:1px; background:#d2d2d7; }
+  .order-note .steps li:last-child { padding-bottom:0; }
+  .order-note .steps li:last-child::after { display:none; }
+  .order-note .steps span:last-child { color:#6e6e73; text-align:right; }
+  .order-note .checks li { padding:13px 0; border-bottom:1px solid #e8e8ed; }
+  .order-note .checks li:last-child { border-bottom:0; padding-bottom:0; }
+  @media (max-width:640px) { .order-note .card { padding:22px 20px; border-radius:18px; } }
+  .copy-guide-btn.copy-btn { background:#0071e3; color:#fff; box-shadow:none; }
+  .copy-guide-btn.copy-btn.copied { background:#1d7a36; }
+  .copy-guide-btn.copy-btn.error { background:#c4271d; }
+  .order-note { font-size:16px; }
+  .order-note > h2 { font-size:18px; color:#6e6e73; margin-bottom:6px; }
+  .order-note > p { color:#1d1d1f; margin-bottom:18px; }
+  .order-note h3 { font-size:13px; font-weight:600; color:#6e6e73; }
+  .order-note .label { font-size:13px; }
+  .order-note dd, .order-note .steps span, .order-note .checks li { color:#1d1d1f; font-weight:500; }
+  .order-note .steps span:last-child { color:#1d1d1f; font-weight:700; }
+  .order-note .checks b { font-weight:700; }
+  .order-note .guide { font-weight:600; }
+  .order-note .card.link-card { background:#e8f2ff; padding-top:18px; padding-bottom:18px; }
+  .order-note .link-card .guide { color:#0060c0; font-weight:700; }
+  .order-note .card.link-card { background:transparent; padding:0; }
+  .order-note .link-card .guide { justify-content:center; min-height:52px; padding:14px; background:#0071e3; color:#fff; border-radius:12px; font-size:16px; font-weight:700; text-align:center; }
+  .order-note .steps-note { margin:14px 0 0; font-size:13px; color:#6e6e73; }
+  .order-note .ship-note { margin:16px 0 0; padding-top:14px; border-top:1px solid #e8e8ed; font-size:15px; color:#1d1d1f; }
+  .order-note .spec > div { border-bottom:0; padding:7px 0; }
+  .order-note .ship-note { border-top:0; padding-top:0; }
+  .order-note .steps li::after { display:none; }
+  .order-note .card.check-card { border:2px solid #0071e3; }
+  .order-note .check-card h3 { font-size:17px; font-weight:700; color:#0071e3; }
+  .order-note .info > div { display:grid; grid-template-columns:72px 1fr; gap:12px; padding:8px 0; }
+  .order-note .info dt { color:#6e6e73; font-weight:400; }
+  .order-note .info dd { font-weight:400; }
+  .order-note h3 { font-size:17px; font-weight:700; color:#1d1d1f; margin-bottom:10px; }
+  .order-note .card.check-card { border:4px solid #0071e3; }
+  .order-note .check-card h3 { color:#0071e3; }
+  .order-note h3 { color:#0071e3; }
+  .order-note .card:not(.check-card):not(.link-card) { background:#fff; }
+  .order-note .card.check-card { border:0; background:#fff; overflow:hidden; padding-top:0; }
+  .order-note .check-card h3 { background:#0071e3; color:#fff; margin:0 -20px 12px; padding:14px 20px; }
+  .order-note .card.check-card { padding-left:20px; padding-right:20px; }
+  @media (min-width:641px) { .order-note .card.check-card { padding-left:28px; padding-right:28px; } .order-note .check-card h3 { margin-left:-28px; margin-right:-28px; padding-left:28px; padding-right:28px; } }
+  .copy-btn, .copy-btn:hover, .copy-btn:active { background:#0071e3 !important; color:#fff !important; border-color:#0071e3 !important; box-shadow:none !important; }
+  .order-note .card.check-card { background:#fff; padding:22px 20px; overflow:visible; }
+  .order-note .check-card h3 { background:none; color:#0071e3; margin:0 0 10px; padding:0; }
+  .order-note a.textlink { display:inline-block; margin-top:10px; padding:4px 0; color:#0071e3; font-size:15px; font-weight:600; text-decoration:none; }
+  @media (min-width:641px) { .order-note .card.check-card { padding:28px; } .order-note .check-card h3 { margin:0 0 10px; padding:0; } }
+  .order-note > h2 { font-size:20px; font-weight:700; color:#1d1d1f; letter-spacing:-0.02em; margin-bottom:8px; }
+  .order-note > p { font-size:15px; font-weight:400; color:#6e6e73; line-height:1.6; letter-spacing:0; }
+  .order-note > h2, .order-note > p { font-size:17px; font-weight:600; color:#1d1d1f; line-height:1.6; letter-spacing:0; margin:0; }
+  .order-note > p { margin-bottom:18px; }
+  .order-note .info dt { color:#1d1d1f; font-weight:600; }
+  .order-note .info dd { color:#1d1d1f; }
+  .order-note .steps { list-style:none; margin:0; padding:0; }
+  .order-note .steps li { display:grid; grid-template-columns:72px 1fr; gap:12px; justify-content:normal; padding:8px 0 8px 20px; line-height:1.6; }
+  .order-note .steps li::before { top:15px; }
+  .order-note .steps li span, .order-note .steps li span:last-child { color:#1d1d1f; text-align:left; font-size:16px; font-weight:400; }
+  .order-note .steps li span:first-child { font-weight:600; }
+  .order-note .steps li span.day { display:block; white-space:nowrap; font-weight:600; }
+  .order-note .day i { display:inline-block; font-style:normal; width:2em; text-align:right; }
+  .order-note .day i:last-child { text-align:left; }
+  .order-note .steps li span.day { display:flex; align-items:center; width:92px; height:26px; margin-bottom:6px; border-radius:8px; background:#0071e3; color:#fff; font-size:14px; font-weight:700; }
+  .order-note .day i { width:30px; text-align:right; }
+  .order-note .day i:last-child { width:20px; text-align:left; }
+  .order-note .steps li .day b.sym { display:inline-block; font-size:20px; font-weight:900; line-height:1; margin:0 1px; -webkit-text-stroke:0.6px #fff; }
+  .order-note .steps li span.day { justify-content:center; text-align:center; letter-spacing:0; line-height:1; }
+  .order-note .steps li span.day { display:grid; grid-template-columns:30px auto 30px; column-gap:4px; justify-content:center; align-items:center; width:118px; }
+  .order-note .steps li .day i { width:auto; font-style:normal; white-space:nowrap; text-align:right; }
+  .order-note .steps li .day i:last-child { width:auto; text-align:left; }
+  .order-note .steps { counter-reset:step; }
+  .order-note .steps li { counter-increment:step; padding-left:30px; }
+  .order-note .steps li::before { content:counter(step); display:flex; align-items:center; justify-content:center; left:0; top:11px; width:20px; height:20px; border-radius:50%; background:#0071e3; color:#fff; font-size:12px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+  .order-note strong.pt { color:#0071e3; font-weight:700; font-size:inherit; }
+  .order-note .card h3, .order-note .check-card h3 { color:#1d1d1f; font-size:22px; letter-spacing:-0.02em; margin-bottom:12px; }
+  .order-note a.textlink { text-decoration:underline; }
+  .order-note .guide-line { margin:10px 0 0; font-size:16px; font-weight:400; color:#1d1d1f; }
+  .order-note .guide-line a { color:#0071e3; font-weight:700; text-decoration:underline; }
+  .order-note .card, .order-note .card.check-card { padding-bottom:18px !important; margin-top:0; margin-bottom:16px; }
+  .order-note .card:last-child { margin-bottom:0; }
+  .order-note > p { margin-bottom:16px; }
+  .order-note .steps li:last-child { padding-bottom:8px !important; }
+  @media (min-width:641px) { .order-note .card, .order-note .card.check-card { padding-top:28px !important; padding-bottom:24px !important; } }
+  .order-note .info > div { grid-template-columns:var(--label,2em) 1fr !important; column-gap:14px !important; }
+  .order-note .info > div { column-gap:11px !important; }
+  .order-note .check-card .info > div { --label:3em; column-gap:10px !important; }
+  .order-note .check-card .info dt.w2 { letter-spacing:.915em; }
+  .order-note .info dt, .order-note .steps li > span:first-child { text-align:justify; text-align-last:justify; white-space:nowrap; }
+  .order-note .steps li { grid-template-columns:max-content 1fr !important; column-gap:14px !important; }
+  .order-note .info > div, .order-note .steps li { padding-top:4px !important; padding-bottom:4px !important; }
+  .order-note .steps li:last-child { padding-bottom:4px !important; }
+  .order-note .card, .order-note .card.check-card { padding-bottom:22px !important; }
+  .order-note .info dt, .order-note .info dd, .order-note .steps li > span { line-height:1.45 !important; }
+  .order-note .steps li span.day { line-height:1 !important; margin-bottom:4px; height:24px; }
+  .order-note .steps li::before { top:5px; }
+  @media (min-width:641px) { .order-note .card, .order-note .card.check-card { padding-bottom:28px !important; } }
+  .order-note .due { margin:0 0 10px; font-size:16px; line-height:1.45; }
+  .hero-title { margin-bottom:0 !important; }
+  .top-due { margin:8px 0 18px; padding:0 2px; font-size:15px; font-weight:600; line-height:1.45; color:#0071e3; }
+  .order-note > p { padding-top:12px; }
+  .order-note > p { font-size:22px !important; line-height:1.5 !important; letter-spacing:-0.02em !important; }
+  .ios-list *, .body-card *, .top-due, .order-note .info dt, .order-note .info dd, .order-note .steps li span, .order-note .steps li .day, .order-note .day i, .order-note .due, .copy-btn { font-size:16px !important; }
+  .copy-btn:not(.copy-guide-btn) { width:96px !important; min-width:96px !important; white-space:nowrap; padding-left:0 !important; padding-right:0 !important; }
+  .order-note .steps li span.day { width:132px; grid-template-columns:34px auto 34px; height:26px; }
+  @media (max-width:374px) { .body-card .body-content, .body-card .body-content *, .body-card strong, .body-card span, .top-due { font-size:15px !important; } }
+  .top-due, .apple-blue-text { color:#0062c4 !important; }
+  .apple-red-text { color:#0066cc !important; }
+  .copy-btn:focus-visible, a:focus-visible { outline:3px solid #1d1d1f !important; outline-offset:2px; }
+  .sr-only { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .order-note strong.pt { color:#1d1d1f !important; }
+  .order-note .steps li span.day, .order-note .steps li::before { background:#1d1d1f !important; }
+  .order-note .info > div, .order-note .check-card .info > div { grid-template-columns:58px 1fr !important; column-gap:14px !important; }
+  .order-note .info dt, .order-note .check-card .info dt.w2 { align-self:start; height:23px; line-height:23px !important; background:#1d1d1f; color:#fff; border-radius:0; text-align:center; text-align-last:center; letter-spacing:0; }
+  .order-note .info dt, .order-note .check-card .info dt.w2 { background:#ececf0 !important; color:#1d1d1f !important; border-radius:8px !important; }
+  .order-note .steps li span.day { background:#ececf0 !important; color:#1d1d1f !important; }
+  .top-due, .apple-blue-text { color:#0066cc !important; }
+  .order-note a { color:#0066cc !important; text-decoration:none !important; }
+  .order-note a:hover, .order-note a:focus-visible { text-decoration:underline !important; }
+  html body .order-note .info dt, html body .order-note .check-card .info dt.w2 { background:transparent !important; text-align:left !important; text-align-last:left !important; border-radius:0 !important; }
+  html body .order-note .steps li span.day { background:transparent !important; color:#0066cc !important; display:flex !important; grid-template-columns:none !important; column-gap:4px !important; justify-content:flex-start !important; text-align:left !important; padding-left:0 !important; width:auto !important; }
+  html body .order-note .steps li span.day * { color:#0066cc !important; width:auto !important; min-width:0 !important; margin-left:0 !important; text-align:left !important; }
+  html body .order-note .steps li span.day i:empty { display:none !important; }
+  html body .order-note a[href*="binding_guide"] { text-decoration:underline !important; text-decoration-thickness:1.5px !important; text-underline-offset:3px !important; }
+  .mail-copy .item.info-note { display:flex; column-gap:5px; margin-top:8px; line-height:1.45; padding-left:16px; text-indent:0; }
+  @media (max-width:640px) { .mail-copy .item.info-note { padding-left:12px; } }
+  .mail-copy .item.info-note, .mail-copy .item.info-note * { font-size:15px !important; font-weight:400 !important; line-height:1.3 !important; }
+  .mail-copy .item.info-note span span { display:block !important; }
+  .mail-copy .item.info-note br { display:none !important; }
+  @media (min-width:641px) { .mail-copy .item.info-note span span { display:inline !important; } .mail-copy .item.info-note br { display:inline !important; } }
 </style>
 </head>
 <body>
+<main>
   <div class="wrap">
 
     <section class="hero">
       <h1 class="hero-title">아래 내용을 복사하여<br>PDF 인쇄 문의 내용을 수정해주세요</h1>
+    <p class="top-due"><span style="display:inline-block">휴일 제외 10영업일 여유를 권장합니다.</span> <span style="display:inline-block">급하면 문의해 주세요.</span></p>
     </section>
 
     <section class="ios-list">
@@ -329,12 +491,12 @@
             type="button"
             class="copy-btn"
             data-copy-target="mailToText"
-            data-default-label="복사"
-            aria-label="이메일 수신자 복사">복사</button>
+            data-default-label="주소 복사"
+            aria-label="이메일 수신자 주소 복사">주소 복사</button>
         </div>
       </div>
 
-      <div id="mailToText" class="hidden-copy-source">oncredit@naver.com
+      <div id="mailToText" class="hidden-copy-source" aria-hidden="true">oncredit@naver.com
 </div>
 
       <div class="ios-row">
@@ -347,12 +509,12 @@
             type="button"
             class="copy-btn"
             data-copy-target="mailSubjectText"
-            data-default-label="복사"
-            aria-label="이메일 제목 복사">복사</button>
+            data-default-label="제목 복사"
+            aria-label="이메일 제목 복사">제목 복사</button>
         </div>
       </div>
 
-      <div id="mailSubjectText" class="hidden-copy-source">(네이버스토어) PDF 파일인쇄 주문 전 문의드립니다
+      <div id="mailSubjectText" class="hidden-copy-source" aria-hidden="true">(네이버스토어) PDF 파일인쇄 주문 전 문의드립니다
 </div>
     </section>
 
@@ -363,20 +525,23 @@
           type="button"
           class="copy-btn"
           data-copy-target="mailBodyText"
-          data-default-label="복사"
-          aria-label="이메일 내용 복사">복사</button>
+          data-default-label="내용 복사"
+          aria-label="이메일 내용 복사">내용 복사</button>
       </div>
 
       <div class="mail-body">
         <div class="mail-copy">
-          <div id="mailBodyText" class="hidden-copy-source">안녕하세요
-아래와 같이 PDF 인쇄파일 검토 및 결제해야 될 최종 금액을 문의드립니다.
+          <div id="mailBodyText" class="hidden-copy-source" aria-hidden="true">안녕하세요
+아래와 같이 PDF 인쇄파일 검토 및 결제해야 할 최종 금액을 문의드립니다.
 
 
-□ 주문자 정보
-- 온라인 쇼핑몰 : 네이버스토어
-- 쇼핑몰 아이디 : abcd77
-- 성함 : 홍길동
+□ 주문결제 정보
+- 결제 쇼핑몰 : 네이버 스토어
+- 쇼핑몰 ID : abc123 (상담자 식별)
+
+□ 상담자 정보
+- 기관명 : 한국중학교
+- 성명 : 홍길동
 - 연락처 : 010-1234-5678
 
 □ 수량
@@ -407,57 +572,94 @@
 - 신나는과학시간_표지.pdf (300dpi 이상)
 
 
-검토후 회신바랍니다.
+검토 후 회신 바랍니다.
 
 </div>
 
           <strong>
             안녕하세요<br>
-            아래와 같이 PDF 인쇄파일 검토 및 결제해야 될 최종 금액을 문의드립니다.<br>
+            아래와 같이 PDF 인쇄파일 검토 및 결제해야 할 최종 금액을 문의드립니다.<br>
             <br>
             <br>
 
-            <span class="section-title first">□ 주문자 정보</span>
-            - 온라인 쇼핑몰 : <span class="apple-blue-text">네이버스토어</span><br>
-            - 쇼핑몰 아이디 : <span class="apple-blue-text">abcd77</span><br>
-            - 성함 : <span class="apple-blue-text">홍길동</span><br>
-            - 연락처 : <span class="apple-blue-text">010-1234-5678</span><br>
+            <span class="section-title first">□ 주문결제 정보</span>
+            <span class="item">- 결제 쇼핑몰 : <span class="apple-blue-text">네이버 스토어</span></span>
+            <span class="item">- 쇼핑몰 ID : <span class="apple-blue-text">abc123</span> (상담자 식별)</span>
+
+            <span class="section-title">□ 상담자 정보</span>
+            <span class="item">- 기관명 : <span class="apple-blue-text">한국중학교</span></span>
+            <span class="item">- 성명 : <span class="apple-blue-text">홍길동</span></span>
+            <span class="item">- 연락처 : <span class="apple-blue-text">010-1234-5678</span></span>
+            <span class="item info-note"><span>※</span><span><span style="display:inline-block">주문이 많아 상담자와 결제자가</span> <span style="display:inline-block">다를 경우 확인이 필요합니다.</span><br>정보는 따로 저장하지 않습니다.</span></span>
 
             <span class="section-title">□ 수량</span>
-            - 주문수량(부수) : <span class="apple-blue-text">200부</span><br>
+            <span class="item">- 주문수량(부수) : <span class="apple-blue-text">200부</span></span>
 
             <span class="section-title">□ 제본</span>
-            - 책제목 : <span class="apple-blue-text">신나는 과학시간</span><br>
-            - 책사이즈 : A4 (210mm x 297mm)<br>
-            - 제본방식 : <span class="apple-blue-text">무선제본</span><br>
-            - 제본방향 : <span class="apple-blue-text">세로좌철</span><br>
-            - 전체 페이지수(표지+내지) : <span class="apple-blue-text">54페이지</span><br>
+            <span class="item">- 책제목 : <span class="apple-blue-text">신나는 과학시간</span></span>
+            <span class="item">- 책사이즈 : A4 (210mm x 297mm)</span>
+            <span class="item">- 제본방식 : <span class="apple-blue-text">무선제본</span></span>
+            <span class="item">- 제본방향 : <span class="apple-blue-text">세로좌철</span></span>
+            <span class="item">- 전체 페이지수(표지+내지) : <span class="apple-blue-text">54페이지</span></span>
 
             <span class="section-title">□ 표지</span>
-            - 용지 : <span class="apple-blue-text">스노우지</span><br>
-            - 무게 : 200g<br>
-            - 인쇄방법 : <span class="apple-blue-text">단면 컬러</span><br>
-            - 표지 코팅유무 : <span class="apple-blue-text">유광 코팅</span><br>
-            - 페이지수 : 4페이지 (바깥쪽 2p, 안쪽 2p)<br>
+            <span class="item">- 용지 : <span class="apple-blue-text">스노우지</span></span>
+            <span class="item">- 무게 : 200g</span>
+            <span class="item">- 인쇄방법 : <span class="apple-blue-text">단면 컬러</span></span>
+            <span class="item">- 표지 코팅유무 : <span class="apple-blue-text">유광 코팅</span></span>
+            <span class="item">- 페이지수 : 4페이지 (바깥쪽 2p, 안쪽 2p)</span>
 
             <span class="section-title">□ 내지</span>
-            - 용지 : <span class="apple-blue-text">미색 모조지</span><br>
-            - 무게 : 100g<br>
-            - 인쇄방법 : <span class="apple-blue-text">양면 컬러</span><br>
-            - 페이지수 : <span class="apple-blue-text">50페이지</span><br>
+            <span class="item">- 용지 : <span class="apple-blue-text">미색 모조지</span></span>
+            <span class="item">- 무게 : 100g</span>
+            <span class="item">- 인쇄방법 : <span class="apple-blue-text">양면 컬러</span></span>
+            <span class="item">- 페이지수 : <span class="apple-blue-text">50페이지</span></span>
 
             <span class="section-title">□ PDF 인쇄파일 (첨부)</span>
-            - <span class="apple-red-text">신나는과학시간_내지.pdf</span> &nbsp; (300dpi 이상)<br>
-            - <span class="apple-red-text">신나는과학시간_표지.pdf</span> &nbsp; (300dpi 이상)<br>
+            <span class="item">- <span class="apple-red-text">신나는과학시간_내지.pdf</span> &nbsp; (300dpi 이상)</span>
+            <span class="item">- <span class="apple-red-text">신나는과학시간_표지.pdf</span> &nbsp; (300dpi 이상)</span>
             <br>
             <br>
 
-            검토후 회신바랍니다.
-            <br>
-            <br>
-            <br>
+            검토 후 회신 바랍니다.
           </strong>
+          <button type="button" class="copy-btn copy-guide-btn" data-copy-target="mailBodyText" data-default-label="여기를 눌러 문의 내용 복사">여기를 눌러 문의 내용 복사</button>
         </div>
+      </div>
+    </section>
+
+    <section class="order-note">
+      <p>PDF 수정이 어려우신가요?<br>판매자에게 <span style="display:inline-block">보정편집을 의뢰해 보세요.</span></p>
+
+      <div class="card">
+        <h3 aria-level="2">상담 전 확인하세요</h3>
+        <dl class="info">
+          <div><dt>제본</dt><dd><strong class="pt">내지 44쪽까지는 중철, 46쪽부터는 무선</strong>입니다. 스프링은 쪽수 제한이 없습니다.</dd></div>
+          <div><dt>쪽수</dt><dd>표지는 4쪽, 내지는 짝수로 맞춰주세요. <strong class="pt">중철은 4의 배수</strong>여야 합니다.</dd></div>
+          <div><dt>파일</dt><dd>중철 : 표지+내지 합쳐 <strong class="pt">PDF 1개</strong><br>무선 : 표지, 내지 나눠 <strong class="pt">PDF 2개</strong></dd></div>
+          <div><dt>도련</dt><dd><strong class="pt">사방 2~3mm</strong>를 더해주세요.<br>(예: 210×297mm → 216×303mm)</dd></div>
+          <div><dt>글꼴</dt><dd>PDF로 저장할 때 반드시 <strong class="pt">글꼴과 이미지를 포함</strong>해 주세요.</dd></div>
+          <div><dt>참고</dt><dd><a href="https://aimap.synology.me/web_page/musun_jungchul_binding_guide.php" target="_blank" rel="noopener" style="color:#0071e3;text-decoration:underline;font-weight:700">무선·중철 제본 만드는 방법</a></dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <h3 aria-level="2">진행 절차 참고하세요</h3>
+        <ol class="steps">
+          <li><span>파일 수정</span><span>직접 수정하셔도 되고, 판매자에게 보정을 의뢰하셔도 됩니다.</span></li>
+          <li><span>최종 확정</span><span>판매자와 고객님이 최종 파일을 확정해야 인쇄소 접수를 예약할 수 있습니다.</span></li>
+          <li><span>인쇄 접수</span><span><span class="day"><i>&minus;1</i>영업일<i></i></span>확정된 파일은 판매자가 인쇄소에 접수합니다. <strong class="pt">(접수 마감은 평일 15시)</strong></span></li>
+          <li><span>인쇄 시작</span><span><span class="day"><i>1</i>영업일<i>부터</i></span>인쇄소 접수 다음 영업일에 인쇄 작업을 시작합니다.</span></li>
+          <li><span>택배 발송</span><span><span class="day"><i>5</i>영업일<i>이내</i></span>인쇄 작업 시작 후 5영업일 이내에 택배가 발송됩니다.</span></li>
+          <li><span>상품 도착</span><span>일양택배로 발송 후 보통 2~3일이면 받으십니다. 지역과 택배 사정에 따라 달라질 수 있습니다.</span></li>
+        </ol>
+      </div>
+      <div class="card check-card">
+        <h3 aria-level="2">주의해 주세요</h3>
+        <dl class="info">
+          <div><dt class="w2">원고</dt><dd><strong class="pt">보내주신 그대로 인쇄됩니다.</strong> 오탈자와 페이지 순서를 한 번 더 봐주세요.</dd></div>
+          <div><dt>이미지</dt><dd>300dpi 미만이면 흐릿하게 인쇄될 수 있습니다. <strong class="pt">괜찮으시면 그대로 주문 가능합니다.</strong></dd></div>
+          <div><dt class="w2">취소</dt><dd>주문 제작 상품이라 인쇄를 시작한 뒤에는 <strong class="pt">단순 변심 취소·환불이 어렵습니다.</strong></dd></div>
+        </dl>
       </div>
     </section>
 
@@ -469,8 +671,12 @@
 
     async function copyText(text) {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return;
+        try {
+          await navigator.clipboard.writeText(text);
+          return;
+        } catch (e) {
+          // 브라우저가 막으면 아래 방식으로 다시 복사
+        }
       }
 
       const textarea = document.createElement('textarea');
@@ -535,6 +741,20 @@
       });
     });
   })();
+</script>
+</main>
+<div class="sr-only" id="copyStatus" role="status" aria-live="polite"></div>
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function (button) {
+    new MutationObserver(function () {
+      const t = button.textContent;
+      if (t === '복사됨' || t === '실패') {
+        document.getElementById('copyStatus').textContent = t === '복사됨' ? '복사되었습니다' : '복사에 실패했습니다';
+      } else {
+        document.getElementById('copyStatus').textContent = '';
+      }
+    }).observe(button, { childList: true });
+  });
 </script>
 </body>
 </html>
