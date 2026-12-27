@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF 인쇄파일 주문전 검수 안내</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  :root {
+    --bg: #f2f2f7;
+    --card: #ffffff;
+    --line: rgba(60, 60, 67, 0.12);
+    --text: #1c1c1e;
+    --sub: #6e6e73;
+    --danger: #ff3b30;
+    --apple-blue: #007aff;
+    --apple-green: #34c759;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+                 "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.58;
+  }
+
+  body {
+    padding: 24px 12px 40px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    margin-bottom: 18px;
+    padding: 2px 4px 6px;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+
+  .ios-list {
+    background: var(--card);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+
+  .ios-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ios-row:last-child {
+    border-bottom: 0;
+  }
+
+  .ios-left {
+    flex: 0 0 92px;
+    font-size: 16px;
+    line-height: 1.45;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .ios-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .ios-value {
+    min-width: 0;
+    text-align: right;
+    font-size: 16px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: #1c1c1e;
+    letter-spacing: -0.01em;
+    word-break: break-all;
+  }
+
+  .body-card {
+    background: var(--card);
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.7);
+    box-shadow:
+      0 1px 1px rgba(0,0,0,0.02),
+      0 8px 24px rgba(0,0,0,0.04);
+  }
+
+  .body-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px 10px;
+  }
+
+  .body-heading {
+    font-size: 16px;
+    line-height: 1.45;
+    font-weight: 400;
+    color: #1c1c1e;
+    letter-spacing: -0.01em;
+  }
+
+  .copy-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    outline: none;
+    background: rgba(0, 122, 255, 0.10);
+    color: var(--apple-blue);
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+    transition:
+      transform 0.14s ease,
+      background 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease,
+      opacity 0.18s ease;
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 122, 255, 0.10),
+      0 2px 8px rgba(0, 122, 255, 0.08);
+  }
+
+  .copy-btn:hover {
+    background: rgba(0, 122, 255, 0.16);
+  }
+
+  .copy-btn:active {
+    transform: scale(0.97);
+  }
+
+  .copy-btn.copied {
+    background: rgba(52, 199, 89, 0.12);
+    color: var(--apple-green);
+    box-shadow:
+      inset 0 0 0 1px rgba(52, 199, 89, 0.12),
+      0 2px 8px rgba(52, 199, 89, 0.08);
+  }
+
+  .copy-btn.error {
+    background: rgba(255, 59, 48, 0.10);
+    color: var(--danger);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 59, 48, 0.10),
+      0 2px 8px rgba(255, 59, 48, 0.08);
+  }
+
+  .mail-body {
+    padding: 0 20px 20px;
+  }
+
+  .mail-copy {
+    background: #fbfbfd;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 18px 20px;
+    font-size: 16px;
+    line-height: 1.72;
+    color: var(--text);
+    word-break: keep-all;
+    font-weight: 400;
+  }
+
+  .mail-copy strong {
+    font-weight: 600;
+  }
+
+  .section-title {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .section-title.first {
+    margin-top: 0;
+  }
+
+  .apple-blue-text {
+    color: var(--apple-blue);
+  }
+
+  .apple-red-text {
+    color: var(--danger);
+  }
+
+  .hidden-copy-source {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: pre-wrap;
+  }
+
+  @media (max-width: 640px) {
+    body {
+      padding: 18px 10px 32px;
+    }
+
+    .hero {
+      padding: 0 2px 6px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+    }
+
+    .ios-list {
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    .ios-row {
+      display: block;
+      padding: 14px 16px;
+    }
+
+    .ios-left,
+    .ios-value {
+      font-size: 15px;
+    }
+
+    .ios-left {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .ios-right {
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ios-value {
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .body-card {
+      border-radius: 20px;
+    }
+
+    .body-heading-row {
+      padding: 16px 16px 8px;
+    }
+
+    .body-heading {
+      font-size: 15px;
+    }
+
+    .copy-btn {
+      font-size: 13px;
+      padding: 9px 12px;
+    }
+
+    .mail-body {
+      padding: 0 16px 16px;
+    }
+
+    .mail-copy {
+      padding: 16px;
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.68;
+    }
+
+    .section-title {
+      font-size: 15px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <section class="hero">
+      <h1 class="hero-title">아래 내용을 복사하여<br>PDF 인쇄 문의 내용을 수정해주세요</h1>
+    </section>
+
+    <section class="ios-list">
+      <div class="ios-row">
+        <div class="ios-left">이메일 수신자</div>
+        <div class="ios-right">
+          <div class="ios-value">
+            <span>oncredit@naver.com</span>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-target="mailToText"
+            data-default-label="복사"
+            aria-label="이메일 수신자 복사">복사</button>
+        </div>
+      </div>
+
+      <div id="mailToText" class="hidden-copy-source">oncredit@naver.com
+</div>
+
+      <div class="ios-row">
+        <div class="ios-left">이메일 제목</div>
+        <div class="ios-right">
+          <div class="ios-value">
+            <span>(지마켓) PDF 파일인쇄 주문 전 문의드립니다</span>
+          </div>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-target="mailSubjectText"
+            data-default-label="복사"
+            aria-label="이메일 제목 복사">복사</button>
+        </div>
+      </div>
+
+      <div id="mailSubjectText" class="hidden-copy-source">(지마켓) PDF 파일인쇄 주문 전 문의드립니다
+</div>
+    </section>
+
+    <section class="body-card">
+      <div class="body-heading-row">
+        <div class="body-heading">이메일 내용</div>
+        <button
+          type="button"
+          class="copy-btn"
+          data-copy-target="mailBodyText"
+          data-default-label="복사"
+          aria-label="이메일 내용 복사">복사</button>
+      </div>
+
+      <div class="mail-body">
+        <div class="mail-copy">
+          <div id="mailBodyText" class="hidden-copy-source">안녕하세요
+아래와 같이 PDF 인쇄파일 검토 및 결제해야 될 최종 금액을 문의드립니다.
+
+
+□ 주문자 정보
+- 온라인 쇼핑몰 : 지마켓
+- 쇼핑몰 아이디 : abcd77
+- 성함 : 홍길동
+- 연락처 : 010-1234-5678
+
+□ 수량
+- 주문수량(부수) : 200부
+
+□ 제본
+- 책제목 : 신나는 과학시간
+- 책사이즈 : A4 (210mm x 297mm)
+- 제본방식 : 무선제본
+- 제본방향 : 세로좌철
+- 전체 페이지수(표지+내지) : 54페이지
+
+□ 표지
+- 용지 : 스노우지
+- 무게 : 200g
+- 인쇄방법 : 단면 컬러
+- 표지 코팅유무 : 유광 코팅
+- 페이지수 : 4페이지 (바깥쪽 2p, 안쪽 2p)
+
+□ 내지
+- 용지 : 미색 모조지
+- 무게 : 100g
+- 인쇄방법 : 양면 컬러
+- 페이지수 : 50페이지
+
+□ PDF 인쇄파일 (첨부)
+- 신나는과학시간_내지.pdf (300dpi 이상)
+- 신나는과학시간_표지.pdf (300dpi 이상)
+
+
+검토후 회신바랍니다.
+
+</div>
+
+          <strong>
+            안녕하세요<br>
+            아래와 같이 PDF 인쇄파일 검토 및 결제해야 될 최종 금액을 문의드립니다.<br>
+            <br>
+            <br>
+
+            <span class="section-title first">□ 주문자 정보</span>
+            - 온라인 쇼핑몰 : <span class="apple-blue-text">지마켓</span><br>
+            - 쇼핑몰 아이디 : <span class="apple-blue-text">abcd77</span><br>
+            - 성함 : <span class="apple-blue-text">홍길동</span><br>
+            - 연락처 : <span class="apple-blue-text">010-1234-5678</span><br>
+
+            <span class="section-title">□ 수량</span>
+            - 주문수량(부수) : <span class="apple-blue-text">200부</span><br>
+
+            <span class="section-title">□ 제본</span>
+            - 책제목 : <span class="apple-blue-text">신나는 과학시간</span><br>
+            - 책사이즈 : A4 (210mm x 297mm)<br>
+            - 제본방식 : <span class="apple-blue-text">무선제본</span><br>
+            - 제본방향 : <span class="apple-blue-text">세로좌철</span><br>
+            - 전체 페이지수(표지+내지) : <span class="apple-blue-text">54페이지</span><br>
+
+            <span class="section-title">□ 표지</span>
+            - 용지 : <span class="apple-blue-text">스노우지</span><br>
+            - 무게 : 200g<br>
+            - 인쇄방법 : <span class="apple-blue-text">단면 컬러</span><br>
+            - 표지 코팅유무 : <span class="apple-blue-text">유광 코팅</span><br>
+            - 페이지수 : 4페이지 (바깥쪽 2p, 안쪽 2p)<br>
+
+            <span class="section-title">□ 내지</span>
+            - 용지 : <span class="apple-blue-text">미색 모조지</span><br>
+            - 무게 : 100g<br>
+            - 인쇄방법 : <span class="apple-blue-text">양면 컬러</span><br>
+            - 페이지수 : <span class="apple-blue-text">50페이지</span><br>
+
+            <span class="section-title">□ PDF 인쇄파일 (첨부)</span>
+            - <span class="apple-red-text">신나는과학시간_내지.pdf</span> &nbsp; (300dpi 이상)<br>
+            - <span class="apple-red-text">신나는과학시간_표지.pdf</span> &nbsp; (300dpi 이상)<br>
+            <br>
+            <br>
+
+            검토후 회신바랍니다.
+            <br>
+            <br>
+            <br>
+          </strong>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  (function () {
+    const buttons = document.querySelectorAll('.copy-btn');
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      if (!ok) {
+        throw new Error('copy failed');
+      }
+    }
+
+    function setButtonState(button, state) {
+      const defaultLabel = button.dataset.defaultLabel || '복사';
+
+      button.classList.remove('copied', 'error');
+
+      if (state === 'copied') {
+        button.textContent = '복사됨';
+        button.classList.add('copied');
+      } else if (state === 'error') {
+        button.textContent = '실패';
+        button.classList.add('error');
+      } else {
+        button.textContent = defaultLabel;
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', async function () {
+        const targetId = button.dataset.copyTarget;
+        const target = document.getElementById(targetId);
+
+        if (!target) {
+          setButtonState(button, 'error');
+          setTimeout(function () {
+            setButtonState(button, 'default');
+          }, 1400);
+          return;
+        }
+
+        const text = target.textContent;
+
+        try {
+          await copyText(text);
+          setButtonState(button, 'copied');
+        } catch (e) {
+          setButtonState(button, 'error');
+        }
+
+        setTimeout(function () {
+          setButtonState(button, 'default');
+        }, 1400);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
